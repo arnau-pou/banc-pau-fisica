@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banc de PAU de Física</title>
+<meta name="description" content="Cercador d'exercicis oficials de Física de les PAU de Catalunya (2000–2026) amb solucions i fitxes imprimibles.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="cap">
+  <div class="cap-in">
+    <div>
+      <h1>Banc de PAU de Física</h1>
+      <p class="sub">Proves d'accés a la universitat de Catalunya · 2000–2026</p>
+    </div>
+    <button id="obre-fitxa" class="btn primari" type="button">Fitxa <span id="n-fitxa" class="badge">0</span></button>
+  </div>
+</header>
+
+<main id="cercador">
+  <section class="barra">
+    <label class="cerca"><span class="sr">Cerca</span>
+      <input id="q" type="search" placeholder="Cerca per paraula: «efecte fotoelèctric», «espira», «satèl·lit»…" autocomplete="off">
+    </label>
+    <div class="resum"><span id="compte">…</span><span id="estat" class="estat">Carregant…</span></div>
+  </section>
+
+  <section class="filtres" aria-label="Filtres">
+    <div class="grup"><h2>Bloc</h2><div id="f-bloc" class="xips"></div></div>
+    <div class="grup"><h2>Convocatòria</h2><div id="f-conv" class="xips"></div></div>
+    <div class="grup"><h2>Tipus</h2><div id="f-tipus" class="xips"></div></div>
+    <div class="grup"><h2>Any</h2>
+      <div class="anys">
+        <label>Des de <select id="any-min"></select></label>
+        <label>Fins a <select id="any-max"></select></label>
+      </div>
+    </div>
+    <div class="grup"><h2>Solució</h2>
+      <label class="check"><input id="f-sol" type="checkbox"> Només amb solució</label>
+    </div>
+    <div class="grup"><button id="neteja" class="btn" type="button">Neteja els filtres</button></div>
+  </section>
+
+  <section id="resultats" class="llista" aria-live="polite"></section>
+  <p id="buit" class="buit" hidden><strong>Cap resultat.</strong> Prova amb una paraula més curta o treu algun filtre.</p>
+  <div class="mes"><button id="mostra-mes" class="btn" type="button" hidden>Mostra'n més</button></div>
+</main>
+
+<main id="fitxa-vista" hidden>
+  <div class="no-print eines">
+    <button id="torna" class="btn" type="button">← Torna al cercador</button>
+    <label class="check"><input id="amb-sol" type="checkbox"> Amb solucions i claus</label>
+    <button id="buida" class="btn" type="button">Buida la fitxa</button>
+    <button id="imprimeix" class="btn primari" type="button">Imprimeix / desa com a PDF</button>
+  </div>
+  <div class="no-print camps">
+    <label>Curs <input id="c-curs" type="text" placeholder="2n Batxillerat"></label>
+    <label>Data <input id="c-data" type="text" placeholder="dd/mm/aaaa"></label>
+    <label>Títol <input id="c-titol" type="text" placeholder="Fitxa de Física"></label>
+  </div>
+  <article class="full">
+    <header class="full-cap">
+      <h2 id="p-titol">Fitxa de Física</h2>
+      <div class="full-dades"><span>Curs: <b id="p-curs">—</b></span><span>Data: <b id="p-data">—</b></span><span>Nom i cognoms: ________________________________</span></div>
+    </header>
+    <ol id="p-llista" class="p-llista"></ol>
+    <p id="p-buit" class="buit">La fitxa és buida. Torna al cercador i afegeix-hi exercicis amb «✚ Afegeix a la fitxa».</p>
+  </article>
+</main>
+
+<footer class="peu no-print">
+  <p>Enunciats i pautes de correcció oficials de les PAU de Catalunya (Generalitat de Catalunya · Consell Interuniversitari de Catalunya), recollits de <a href="https://www.selecat.cat" target="_blank" rel="noopener">selecat.cat</a>. Ús docent. La classificació per blocs és automàtica i pot tenir errors.</p>
+  <p>Disseny inspirat en el <a href="https://adriasantacreu.github.io/banc-proves-oficials/" target="_blank" rel="noopener">Mostrari de proves oficials</a>.</p>
+</footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
